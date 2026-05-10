@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoFolderPurge</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="title-bar">
+            <div class="drag-region">
+                <img src="icon.png" alt="logo" class="logo-small">
+                <span>AutoFolderPurge</span>
+            </div>
+            <div class="window-controls">
+                <button id="about-btn" class="control-btn" title="About">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                </button>
+                <button id="minimize-btn" class="control-btn">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+                <button id="close-btn" class="control-btn close">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="content">
+            <!-- Active Jobs Section -->
+            <section class="card status-card">
+                <div class="status-header">
+                    <h2>Active Cleanup Jobs</h2>
+                    <div id="active-indicator" class="indicator pulse"></div>
+                </div>
+                <div id="jobs-list" class="jobs-list">
+                    <!-- Jobs will be injected here -->
+                    <div class="empty-state">No jobs configured yet.</div>
+                </div>
+            </section>
+
+            <!-- Add New Job Section -->
+            <section class="card settings-card">
+                <div class="add-job-header">
+                    <h2>Add New Job</h2>
+                </div>
+                
+                <div class="input-group">
+                    <label>Target Folder</label>
+                    <div class="folder-selector">
+                        <input type="text" id="folder-path" placeholder="Select a folder..." readonly>
+                        <button id="select-folder-btn" class="primary-btn">Browse</button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Schedule Days</label>
+                    <div class="days-selector">
+                        <label class="day-check"><input type="checkbox" value="1"><span>M</span></label>
+                        <label class="day-check"><input type="checkbox" value="2"><span>T</span></label>
+                        <label class="day-check"><input type="checkbox" value="3"><span>W</span></label>
+                        <label class="day-check"><input type="checkbox" value="4"><span>T</span></label>
+                        <label class="day-check"><input type="checkbox" value="5"><span>F</span></label>
+                        <label class="day-check"><input type="checkbox" value="6"><span>S</span></label>
+                        <label class="day-check"><input type="checkbox" value="0"><span>S</span></label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Trigger Time</label>
+                    <input type="time" id="trigger-time" class="time-input" value="03:30">
+                </div>
+
+                <div class="actions">
+                    <button id="add-job-btn" class="save-btn">Add Cleanup Job</button>
+                </div>
+            </section>
+            <!-- Global Settings Section -->
+            <section class="card settings-card">
+                <h2>Global Settings</h2>
+                <div class="input-group startup-toggle">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="startup-chk">
+                        <span class="checkmark"></span>
+                        Run at Windows Startup
+                    </label>
+                </div>
+            </section>
+        </main>
+
+        <div id="notification" class="notification">Action Completed Successfully</div>
+
+        <!-- About Modal -->
+        <div id="about-modal" class="modal-overlay">
+            <div class="modal-content card">
+                <h1>AutoFolderPurge</h1>
+                <p class="version">v1.1.0</p>
+                <div class="credits">
+                    <img src="author.jpg" alt="Author" class="author-img">
+                    <p>Designed and Developed by</p>
+                    <p class="author">Chinthaka Deshapriya</p>
+                </div>
+                <div class="footer-note">
+                    <p>2026 Panda Marketing CXR</p>
+                </div>
+                <button id="close-modal-btn" class="primary-btn">Close</button>
+            </div>
+        </div>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+</html>

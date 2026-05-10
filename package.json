@@ -1,0 +1,41 @@
+{
+  "name": "autofolderpurge",
+  "version": "1.0.0",
+  "description": "Automated folder cleanup utility",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "build": {
+    "appId": "com.autofolderpurge.app",
+    "productName": "AutoFolderPurge",
+    "win": {
+      "target": "portable",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": false,
+      "artifactName": "AutoFolderPurgeSetup.exe"
+    },
+    "files": [
+      "**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "dependencies": {
+    "date-fns": "^4.1.0",
+    "electron-store": "^8.1.0",
+    "node-cron": "^4.2.1"
+  },
+  "devDependencies": {
+    "electron": "^42.0.1",
+    "electron-builder": "^26.8.1"
+  }
+}
